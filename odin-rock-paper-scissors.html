@@ -6,15 +6,16 @@
   <title>Document</title>
 </head>
 <body>
-
+  <button id="rock">Rock</button>
+  <button id="scisser">Scissors</button>
+  <button id="paps">Paper</button>
+  <h2 id="cmp"></h2>
+  <h2 id="result"></h2>
+  <h3 id="score"></h3>
   <script>
     let humanScore = 0;
     let computerScore = 0;
     function playGame(){
-    function getHumanChoice(){
-      let input = prompt("enter rock, paper or scissors");
-      return input;
-    }
     function getComputerChoice() {
   let a = Math.floor(Math.random() * 3);
   if (a == 0) {
@@ -27,41 +28,62 @@
 }
 
 function playRound(humanChoice, computerChoice){
+  if (humanScore === 5 || computerScore === 5) {
+    return;
+}
+  cmp.textContent = `Computer chose: ${computerChoice}`;
   humanChoice = humanChoice.toLowerCase()
   if (humanChoice == computerChoice){
-    console.log("tie")
+    result.textContent = "tie";
   }
   if (humanChoice == "rock" && computerChoice == "paper"){
-    console.log("computer wins")
+    result.textContent = "Computer wins";
     computerScore = computerScore + 1;
   }
   if (humanChoice == "scissors" && computerChoice == "paper"){
-    console.log("Human wins")
+    result.textContent = "Human Wins";
     humanScore = humanScore + 1;
   }
   if (humanChoice == "paper" && computerChoice == "rock"){
-    console.log("Human wins")
+    result.textContent = "Human Wins";
     humanScore = humanScore + 1;
   }
   if (humanChoice == "scissors" && computerChoice == "rock"){
-    console.log("Computer wins")
+    result.textContent = "Computer wins";
     computerScore = computerScore + 1;
   }
+  if (humanChoice == "rock" && computerChoice == "scissors"){
+    result.textContent = "Human Wins";
+    humanScore = humanScore + 1;
+  }
+  if (humanChoice == "paper" && computerChoice == "scissors"){
+    result.textContent = "Computer wins";
+    computerScore = computerScore + 1;
+  }
+  score.textContent =  `Human: ${humanScore} | Computer: ${computerScore}`;
 }
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
 
-playRound(humanSelection, computerSelection);
-console.log(humanScore);
-console.log(computerScore);
+const rbutton = document.getElementById("rock");
+const pbutton = document.getElementById("paps");
+const sbutton = document.getElementById("scisser");
+rbutton.addEventListener("click", () => {playRound("rock", getComputerChoice())});
+sbutton.addEventListener("click", () => {playRound("scissors", getComputerChoice())});
+pbutton.addEventListener("click", () => {playRound("paper", getComputerChoice())});
+const result = document.getElementById("result");
+const score = document.getElementById("score");
+const cmp = document.getElementById("cmp");
+if (humanScore === 5) {
+    result.textContent = "You won the game!";
+}
+
+if (computerScore === 5) {
+    result.textContent = "Computer won the game!";
+}
+
     }
     playGame();
-    playGame();
-    playGame();
-    playGame();
-    playGame();
-  </script>
 
+  </script>
 </body>
 </html>
 
